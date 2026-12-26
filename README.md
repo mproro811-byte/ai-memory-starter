@@ -1,140 +1,131 @@
-# AI Memory Starter — память для твоего ИИ-агента
+[English](README.md) | [Русский](README.ru.md)
 
-Ты ставишь ИИ-агента, задаёшь ему задачи, а он каждый раз как будто первый раз тебя видит: забыл, кто ты, какие у тебя проекты, на каких граблях ты уже наступил.
+# AI Memory Starter — memory for your AI agent
 
-Эта папка — готовая память для агента. Скачал, открыл, заполнил — и любой агент (Freebuff, Claude Code, Cursor и другие), который открыл твою папку, сразу знает, кто ты и как с тобой работать.
+You give your AI agent tasks, and every time it is like it sees you for the first time: it forgot who you are, what your projects are, what mistakes you already made.
 
-## Как это выглядит
+This folder is ready-made memory for an agent. Copy it, fill it in, and any agent (Freebuff, Claude Code, Cursor and others) that opens your folder knows who you are and how to work with you.
 
-![Граф связей в Obsidian](docs/graph.png)
+## What it looks like
 
-Это граф в Obsidian. Каждый кружок — файл папки, линии — ссылки между ними. Ты видишь всю свою память как карту.
+![Graph view in Obsidian](docs/graph.png)
 
-## Что понадобится
+This is the graph in Obsidian. Each circle is a file in the folder, each line is a link between files. You see your memory as a map.
 
-1. **Obsidian** — бесплатная программа для заметок. Скачать: https://obsidian.md/download (это не обязательно, но так удобнее: красиво, с поиском и графом).
-2. **ИИ-агент** — тот, кому ты делаешь задачи: Freebuff Desktop, Claude Code, Cursor, любая нейросеть, которая умеет читать папку.
-3. **Node.js** — только если хочешь запускать проверку (линтер). Скачать: https://nodejs.org — подойдёт обычная версия LTS.
+## What you need
 
-## Пошагово (2 минуты)
+1. **Obsidian** — a free notes app. Download: https://obsidian.md/download (optional, but it is nicer: search and graph).
+2. **AI agent** — Freebuff Desktop, Claude Code, Cursor, or any AI that can read a folder.
+3. **Node.js** — only for the linter. Download: https://nodejs.org (LTS version is fine).
 
-### Шаг 1. Скопируй шаблон
+## Step by step (2 minutes)
 
-Скопируй папку `template` в удобное место и назови, например, `my-memory`.
+### Step 1. Copy the template
 
-- Положи туда, где тебе удобно: `Документы\my-memory` или на Рабочий стол.
-- Внутри шаблона ничего менять не надо — он чистый, без чужих данных.
+Copy the `template` folder to a place you like and name it, for example, `my-memory`.
 
-### Шаг 2. Открой в Obsidian (по желанию)
+### Step 2. Open it in Obsidian (optional)
 
-1. Запусти Obsidian.
-2. Нажми **«Открыть папку как хранилище»** (Open folder as vault).
-3. Выбери папку `my-memory`.
-4. Открой файл `index.md` — это карта. Ссылки вида `[[projects]]` кликабельные.
-5. Нажми **Ctrl+G** — откроется граф, как на картинке выше.
+1. Start Obsidian.
+2. Click **Open folder as vault**.
+3. Pick `my-memory`.
+4. Open `index.md` — it is the map. Links like `[[projects]]` are clickable.
+5. Press **Ctrl+G** — you get the graph like on the picture.
 
-### Шаг 3. Заполни 2 файла
+### Step 3. Fill in 2 files
 
-Это самое важное. Остальное можно не трогать.
+This is the most important part. You can leave the rest as is.
 
-- **`memory/about_me.md`** — кто ты, на каком языке отвечать, какой стиль ответов нравится.
-- **`memory/projects.md`** — что за проекты у тебя есть. Посмотри пример внутри и замени на своё.
+- **`memory/about_me.md`** — who you are, language, style you like.
+- **`memory/projects.md`** — your projects. See the example inside and replace it with yours.
 
-Заполнять лучше вместе с агентом: скажи ему «заполни обо мне». Как скажешь «утвердил» — агент этот файл больше не меняет.
+It is easier to do this with the agent: tell it "fill in about me". After you say "approved", the agent stops editing that file.
 
-### Шаг 4. Дай папку агенту
+### Step 4. Give the folder to your agent
 
-Просто открой эту папку в своём ИИ-агенте (у Freebuff — это рабочая папка чата) и напиши:
-
-```
-Прочитай AGENTS.md и запомни.
-```
-
-Всё. Агент прочитает правила и память. Дальше он сам будет:
-- читать память перед задачей;
-- обновлять статус проекта после работы;
-- записывать грабли, чтобы не наступать на них снова;
-- разбирать заметки из `inbox/` по команде «разобрать входящие».
-
-### Шаг 5. Запусти проверку (по желанию)
-
-В папке проекта есть линтер — маленькая программа, которая проверяет порядок в памяти.
-
-**На Windows проще всего:** дважды кликни файл `check.bat`. Он проверит шаблон. Чтобы проверить свою папку, открой командную строку в папке проекта и напиши:
+Open the folder in your agent and type:
 
 ```
-check.bat C:\путь\до\my-memory
+Read AGENTS.md and remember it.
 ```
 
-**Или через Node.js** (Windows, Mac, Linux):
+That is it. The agent reads the rules and the memory, and then it will:
+- read memory before each task;
+- update project status after work;
+- record mistakes so it does not repeat them;
+- sort notes from `inbox/` when you say "triage inbox".
+
+### Step 5. Run the linter (optional)
+
+**Windows:** double-click `check.bat`. It checks the template. To check your own folder:
+
+```
+check.bat C:\path\to\my-memory
+```
+
+**Any system:**
 
 ```
 node lint/lint.mjs my-memory
 ```
 
-Что ты увидишь:
+You will see either:
 
 ```
-ОК: 10 файлов, проблем нет.
+OK: 10 files, no problems.
 ```
 
-или список проблем, например:
+or a list of problems, for example:
 
 ```
-✗ index.md:5 [broken-link] [[старая-заметка]] — файл не найден
-✗ memory/projects.md:18 [project-status] «projects/my-game/»: нет поля «Статус»
+✗ index.md:5 [broken-link] [[old-note]] — file not found
+✗ memory/projects.md:18 [project-status] "projects/my-game/": no "Status" field
 
-Итого проблем: 2
+Total problems: 2
 ```
 
-Каждая строка — где искать (`файл:строка`), что случилось и как это называется:
+Each line shows `file:line`, what happened, and the check name:
 
-| Слово в квадратных скобках | Что значит | Как исправить |
+| Tag | Meaning | How to fix |
 |---|---|---|
-| `broken-link` | ссылка `[[...]]` ведёт на файл, которого нет | создай файл или поправь имя в ссылке |
-| `duplicate` | один и тот же пункт есть в двух файлах | удали лишний |
-| `project-status` | у проекта нет поля «Статус» | добавь `- **Статус:** в работе` |
-| `project-check` | у проекта нет поля «Проверка» | добавь `- **Проверка:** как понять, что готово` |
-| `empty-section` | раздел с `##` пустой | заполни или удали |
+| `broken-link` | `[[...]]` link points to a missing file | create the file or fix the link |
+| `duplicate` | the same bullet is in two memory files | delete the extra one |
+| `project-status` | project has no "Status" field | add `- **Status:** in progress` |
+| `project-check` | project has no "Check" field | add `- **Check:** how to know it is done` |
+| `empty-section` | `##` section is empty | fill it or delete it |
 
-Если вышло «ОК» — всё в порядке. Если нет — исправь то, что перечислено, и запусти снова.
+Exit code: `0` — no problems, `1` — problems found.
 
-## Что где лежит
+## What is where
 
-| Файл или папка | Что это простыми словами |
+| File or folder | In plain words |
 |---|---|
-| `AGENTS.md` | правила для агента: как отвечать, как вести себя, как работать с памятью |
-| `RUNBOOK.md` | шпаргалка для агента: что делать в типичных случаях |
-| `index.md` | карта папки для Obsidian: с чего начать |
-| `memory/about_me.md` | кто ты и как с тобой работать |
-| `memory/projects.md` | твои проекты: что это, статус, как проверить |
-| `memory/mistakes.md` | грабли и уроки: чтобы агент не повторял ошибки |
-| `memory/ideas.md` | сырые идеи на будущее |
-| `memory/decisions.md` | журнал важных решений |
-| `inbox/` | сюда кидаешь сырые заметки, агент разбирает их по команде |
-| `lint/` | проверка памяти (та самая «улучшалка» порядка) |
-| `check.bat` | запуск проверки в один клик на Windows |
+| `AGENTS.md` | rules for the agent: language, style, how to work with memory |
+| `RUNBOOK.md` | playbook: what to do in common cases |
+| `index.md` | folder map for Obsidian |
+| `memory/about_me.md` | who you are and how to work with you |
+| `memory/projects.md` | your projects: what, status, how to check |
+| `memory/mistakes.md` | mistakes and lessons |
+| `memory/ideas.md` | raw ideas for later |
+| `memory/decisions.md` | decision log |
+| `inbox/` | raw notes; the agent sorts them on command |
+| `lint/` | the linter |
+| `check.bat` | one-click linter launcher on Windows |
 
-## Частые вопросы
+## FAQ
 
-**Обязателен ли Obsidian?**
-Нет. Вся суть — в файлах `.md` (обычный текст). Obsidian просто красиво показывает их и строит граф.
+**Is Obsidian required?**
+No. Everything is plain `.md` text. Obsidian just shows it nicely and builds the graph.
 
-**Что такое `[[projects]]`?**
-Ссылка на файл `projects.md`. В Obsidian по ней можно кликнуть, а граф покажет связь. Если файла нет — линтер скажет `broken-link`.
+**What is `[[projects]]`?**
+A link to `projects.md`. In Obsidian it is clickable, and the graph shows the connection. If the file is missing, the linter reports `broken-link`.
 
-**Агент не читает память. Что делать?**
-Скажи прямо: «Прочитай `memory/about_me.md`, `memory/projects.md`, `memory/mistakes.md`». Большинство агентов после этого держат контекст.
+**Does it work with Claude Code / Cursor / Freebuff?**
+Yes. `AGENTS.md` is the common convention; copy its content into `CLAUDE.md` or `.cursorrules` if your agent expects those names.
 
-**Боюсь, что агент испортит память.**
-Сделай копию папки перед работой. Файл `about_me.md` после слова «утвердил» агент не трогает.
+**I am afraid the agent will break my memory.**
+Copy the folder before work. After you say "approved", the agent does not touch `about_me.md`.
 
-**Как обновить шаблон, когда выйдет новый?**
-Скопируй свои файлы из `my-memory` в новую версию `template`, а линтер и `check.bat` возьми из нового релиза.
+## License
 
-**Хочу помочь проекту.**
-Открой issue или пришли правку (pull request) на GitHub. Идеи и замечания приветствуются.
-
-## Лицензия
-
-MIT — бери, меняй, раздавай. Подробности в файле `LICENSE`.
+MIT — use, change, share. See `LICENSE`.
