@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 // Линтер папки-памяти. Без зависимостей. Node 18+.
-// Использование: node lint/lint.mjs <папка> [--json]
+// Использование: node lint/lint.mjs <папка> [--json] [--version]
 
 import fs from "node:fs";
 import path from "node:path";
 
+const VERSION = "1.1.1";
 const argv = process.argv.slice(2);
+if (argv.includes("--version") || argv.includes("-v")) {
+  console.log("ai-memory-starter lint " + VERSION);
+  process.exit(0);
+}
 const asJson = argv.includes("--json");
 const targetArg = argv.find((a) => !a.startsWith("--")) || ".";
 const root = path.resolve(targetArg);
@@ -145,13 +150,60 @@ checkLinks();
 checkDuplicates();
 checkProjects();
 
+/** Пустые разделы ## во всех файлах memory/, кроме projects.md (там уже проверено) */
+function checkMemorySections() {
+  for (const f of files) {
+    if (!f.startsWith("memory/") || f === "memory/projects.md") continue;
+    const lines = fs.readFileSync(path.join(root, f), "utf8").split(/\r?\n/);
+    let cur = null;
+    let inFence = false;
+    const close = () => {
+      if (!cur) return;
+      const hasText = cur.body.some((b) => b.trim() && !/^Связанное:/i.test(b.trim()));
+      if (!hasText) add("empty-section", f, cur.line, `«${cur.title}»: раздел пуст`);
+    };
+    lines.forEach((text, i) => {
+      if (/^\s*(```|~~~)/.test(text)) inFence = !inFence;
+      if (!inFence && /^##\s+/.test(text)) {
+        close();
+        cur = { title: text.replace(/^##\s+/, "").trim(), line: i + 1, body: [] };
+      } else if (cur) {
+        cur.body.push(text);
+      }
+    });
+    close();
+  }
+}
+
+/** Секреты: ключи и токены в .md */
+const SECRET_RE = /(?:\bsk-[A-Za-z0-9_-]{20,}|\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[baprs]-[A-Za-z0-9-]{10,}|\bAIza[0-9A-Za-z_-]{30,})/;
+function checkSecrets() {
+  for (const f of files) {
+    const lines = fs.readFileSync(path.join(root, f), "utf8").split(/\r?\n/);
+    let inFence = false;
+    lines.forEach((text, i) => {
+      if (/^\s*(```|~~~)/.test(text)) {
+        inFence = !inFence;
+        return;
+      }
+      if (inFence) return;
+      if (SECRET_RE.test(text)) {
+        add("secret", f, i + 1, "похоже на ключ или токен — убери из памяти и из git");
+      }
+    });
+  }
+}
+
+checkMemorySections();
+checkSecrets();
+
 if (asJson) {
   const byType = {};
   for (const p of problems) byType[p.type] = (byType[p.type] || 0) + 1;
-  console.log(JSON.stringify({ root, files: files.length, total: problems.length, byType, problems }, null, 2));
+  console.log(JSON.stringify({ root, version: VERSION, files: files.length, total: problems.length, byType, problems }, null, 2));
 } else {
   if (problems.length === 0) {
-    console.log(`ОК: ${files.length} файлов, проблем нет.`);
+    console.log(`ОК: ${files.length} файлов, проблем нет. (lint ${VERSION})`);
   } else {
     for (const p of problems) {
       console.log(`✗ ${p.file}:${p.line} [${p.type}] ${p.message}`);

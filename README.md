@@ -6,6 +6,8 @@ You give your AI agent tasks, and every time it is like it sees you for the firs
 
 This folder is ready-made memory for an agent. Copy it, fill it in, and any agent (Freebuff, Claude Code, Cursor and others) that opens your folder knows who you are and how to work with you.
 
+> Current version: **1.1.1** — see [CHANGELOG.md](CHANGELOG.md).
+
 ## What it looks like
 
 ![Graph view in Obsidian](docs/graph.png)
@@ -72,7 +74,7 @@ node lint/lint.mjs my-memory
 You will see either:
 
 ```
-OK: 11 files, no problems.
+OK: 12 files, no problems. (lint 1.1.1)
 ```
 
 or a list of problems, for example:
@@ -93,6 +95,7 @@ Each line shows `file:line`, what happened, and the check name:
 | `project-status` | project has no "Status" field | add `- **Status:** in progress` |
 | `project-check` | project has no "Check" field | add `- **Check:** how to know it is done` |
 | `empty-section` | `##` section is empty | fill it or delete it |
+| `secret` | a line looks like an API key or token | remove it from memory and from git |
 
 Exit code: `0` — no problems, `1` — problems found.
 
@@ -121,6 +124,8 @@ Ask the agent to commit after each work session. If the agent breaks a file, `gi
 | `memory/ideas.md` | raw ideas for later |
 | `memory/decisions.md` | decision log |
 | `memory/chatgpt-export.md` | prompt to export memory from ChatGPT into `inbox/` |
+| `memory/libs.md` | registry of libraries, tools and agent skills |
+| `CHANGELOG.md` | what changed in each version |
 | `inbox/` | raw notes; the agent sorts them on command |
 | `lint/` | the linter |
 | `check.bat` | one-click linter launcher on Windows |
@@ -135,6 +140,9 @@ A link to `projects.md`. In Obsidian it is clickable, and the graph shows the co
 
 **Does it work with Claude Code / Cursor / Freebuff?**
 Yes. `AGENTS.md` is the common convention; copy its content into `CLAUDE.md` or `.cursorrules` if your agent expects those names.
+
+**Why `memory/libs.md`?**
+It keeps the libraries, tools and skills you already checked, so the agent does not search for them again. Add a line when you find something useful.
 
 **I am afraid the agent will break my memory.**
 Keep the folder in git: each task is a commit, and `git restore` rolls a broken file back. After you say "approved", the agent does not touch `about_me.md`.
