@@ -6,7 +6,7 @@ You give your AI agent tasks, and every time it is like it sees you for the firs
 
 This folder is ready-made memory for an agent. Copy it, fill it in, and any agent (Freebuff, Claude Code, Cursor and others) that opens your folder knows who you are and how to work with you.
 
-> Current version: **1.1.2** — see [CHANGELOG.md](CHANGELOG.md).
+> Current version: **1.1.2** — see [CHANGELOG.md](CHANGELOG.md). Website: https://mproro811-byte.github.io/ai-memory-starter/
 
 ## What it looks like
 

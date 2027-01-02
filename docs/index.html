@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Memory Starter — память для твоего ИИ-агента</title>
+<meta name="description" content="Готовая папка-память для ИИ-агентов (Freebuff, Claude Code, Cursor, Obsidian) и линтер, который следит за порядком.">
+<style>
+  :root {
+    --bg0: #0b1026;
+    --bg1: #171233;
+    --bg2: #2a1840;
+    --ink: #eef0ff;
+    --muted: #a9b0d6;
+    --line: rgba(255, 255, 255, .12);
+    --glass: rgba(255, 255, 255, .06);
+    --accent: #8ab4ff;
+    --accent2: #ffb46b;
+    --card: rgba(255, 255, 255, .045);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(255, 180, 107, .22), transparent 60%),
+      radial-gradient(900px 600px at 0% 20%, rgba(138, 180, 255, .18), transparent 55%),
+      linear-gradient(160deg, var(--bg0), var(--bg1) 45%, var(--bg2));
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--accent); }
+  header { padding: 34px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+  .brand svg { width: 26px; height: 26px; }
+  .lang { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--ink); text-decoration: underline; }
+
+  .hero { padding: 46px 0 26px; }
+  .badge {
+    display: inline-block; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); background: var(--glass);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.5px; }
+  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); color: var(--ink); background: var(--glass);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, .1); }
+  .btn.primary { background: linear-gradient(90deg, #7aa7ff, #ffb46b); color: #10122a; border-color: transparent; }
+  .btn.primary:hover { background: linear-gradient(90deg, #8fb5ff, #ffc283); }
+
+  figure { margin: 38px 0 0; }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 16px;
+    border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  }
+  figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  section { padding: 46px 0 6px; }
+  h2 { font-size: clamp(22px, 3.4vw, 30px); margin: 0 0 18px; letter-spacing: -.3px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card code { font-size: 13px; }
+
+  .steps { display: grid; gap: 14px; counter-reset: step; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .step-num {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 14px; color: #10122a;
+    background: linear-gradient(90deg, #7aa7ff, #ffb46b); margin-top: 2px;
+  }
+  .step h3 { margin: 0 0 4px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  pre {
+    margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; overflow-x: auto;
+    background: rgba(5, 8, 22, .6); border: 1px solid var(--line);
+    font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ok { color: #8ef0b5; }
+  .bad { color: #ff9d9d; }
+
+  .cta {
+    margin: 54px 0 20px; padding: 26px 24px; border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(120deg, rgba(122, 167, 255, .16), rgba(255, 180, 107, .14));
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .cta h2 { margin: 0 0 4px; font-size: 22px; }
+  .cta p { margin: 0; color: var(--muted); }
+  footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  @media (max-width: 560px) {
+    header { padding-top: 22px; }
+    .hero { padding-top: 30px; }
+    .btn { flex: 1 1 auto; justify-content: center; }
+    .cta { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#ffb46b"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="none" stroke="url(#g)" stroke-width="2.4"/><circle cx="16" cy="16" r="4.6" fill="url(#g)"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      AI Memory Starter
+    </div>
+    <nav class="lang"><a href="https://github.com/mproro811-byte/ai-memory-starter/blob/main/README.md">English README</a> · <a href="https://github.com/mproro811-byte/ai-memory-starter">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge">версия 1.1.2 · MIT · бесплатно</span>
+    <h1>Память для твоего <span>ИИ-агента</span></h1>
+    <p class="lead">Агент каждый раз как будто видит тебя впервые: забыл, кто ты, какие у тебя проекты и на какие грабли ты уже наступал. Эта папка решает это за две минуты: скопировал шаблон, заполнил два файла — и любой агент (Freebuff, Claude Code, Cursor) знает, как с тобой работать.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/mproro811-byte/ai-memory-starter/releases/latest">Скачать последний релиз</a>
+      <a class="btn" href="https://github.com/mproro811-byte/ai-memory-starter">Открыть на GitHub</a>
+      <a class="btn" href="https://github.com/mproro811-byte/memory-mcp">MCP-сервер памяти</a>
+    </div>
+    <figure>
+      <img src="graph.png" alt="Граф связей шаблона в Obsidian: файлы-узлы и ссылки [[...]] между ними">
+      <figcaption>Граф связей шаблона в Obsidian. Каждый кружок — файл, каждая линия — ссылка <code>[[...]]</code>.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2>Что внутри</h2>
+    <div class="grid">
+      <div class="card"><h3>AGENTS.md</h3><p>Правила для агента: язык, стиль, как работать с памятью, git и проверкой результата.</p></div>
+      <div class="card"><h3>RUNBOOK.md</h3><p>Готовые сценарии: новая задача, новый проект, разбор входящих, переезд к другому агенту, MCP.</p></div>
+      <div class="card"><h3>memory/</h3><p>О тебе, проекты и статусы, грабли, идеи, решения, реестр библиотек и выгрузка памяти из ChatGPT.</p></div>
+      <div class="card"><h3>inbox/</h3><p>Сырые заметки на будущее. Агент раскладывает их по памяти по команде «разобрать входящие».</p></div>
+      <div class="card"><h3>Линтер</h3><p><code>node lint/lint.mjs</code> или <code>check.bat</code>: битые ссылки, дубли, проекты без статуса, пустые разделы, ключи и токены в памяти.</p></div>
+      <div class="card"><h3>Git и секреты</h3><p>Шаблон уже с <code>.gitignore</code>: ключи, кэш и логи не попадают в git. Испортил файл — <code>git restore</code> вернёт.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как начать</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h3>Скопируй шаблон</h3><p>Скачай архив из релиза и скопируй папку <code>template</code> в удобное место, например <code>my-memory</code>.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h3>Заполни два файла</h3><p><code>memory/about_me.md</code> — кто ты и как с тобой работать. <code>memory/projects.md</code> — твои проекты. Удобнее делать вместе с агентом.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h3>Скажи агенту</h3><p>Открой папку в агенте и напиши: «Прочитай AGENTS.md и запомни». Дальше он сам читает память перед задачей и обновляет статусы.</p></div></div>
+    </div>
+    <pre><span class="ok">$</span> node lint/lint.mjs my-memory
+<span class="ok">ОК: 12 файлов, проблем нет. (lint 1.1.2)</span>
+
+<span class="bad">✗</span> memory/projects.md:18 [project-status] «projects/my-game/»: нет поля «Статус»
+<span class="bad">✗</span> memory/ideas.md:10 [secret] похоже на ключ или токен — убери из памяти и из git</pre>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Хочешь, чтобы агент читал память через MCP?</h2>
+      <p>Рядом лежит <strong>memory-mcp</strong> — маленький MCP-сервер на чистом Python. 9 инструментов: чтение, поиск, заметки, решения, грабли, статус проекта.</p>
+    </div>
+    <a class="btn primary" href="https://github.com/mproro811-byte/memory-mcp">Посмотреть memory-mcp</a>
+  </div>
+
+  <footer>
+    <span>MIT — бери, меняй, раздавай.</span>
+    <span><a href="https://github.com/mproro811-byte/ai-memory-starter/blob/main/CHANGELOG.md">Что нового</a> · <a href="https://github.com/mproro811-byte/ai-memory-starter/blob/main/README.ru.md">README по-русски</a></span>
+  </footer>
+</div>
+</body>
+</html>
