@@ -1,0 +1,12 @@
+# Ключи и секреты — не в git
+.env
+*.key
+keys*.txt
+users.json
+
+# Система и кэш
+.DS_Store
+Thumbs.db
+node_modules/
+.obsidian/workspace*.json
+*.log

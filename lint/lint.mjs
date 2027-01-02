@@ -5,10 +5,26 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const VERSION = "1.1.1";
+const VERSION = "1.1.2";
 const argv = process.argv.slice(2);
 if (argv.includes("--version") || argv.includes("-v")) {
   console.log("ai-memory-starter lint " + VERSION);
+  process.exit(0);
+}
+if (argv.includes("--help") || argv.includes("-h")) {
+  console.log(`ai-memory-starter lint ${VERSION}
+
+Использование: node lint/lint.mjs <папка> [--json] [--version] [--help]
+
+Проверки:
+  broken-link    ссылка [[...]] ведёт на несуществующий файл
+  duplicate      одинаковый пункт в двух файлах memory/
+  project-status у проекта в memory/projects.md нет поля «Статус»
+  project-check  у проекта нет поля «Проверка»
+  empty-section  пустой раздел ##
+  secret         строка похожа на ключ или токен
+
+Код выхода: 0 — проблем нет, 1 — есть, 2 — папка не найдена.`);
   process.exit(0);
 }
 const asJson = argv.includes("--json");

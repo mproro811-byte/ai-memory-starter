@@ -2,6 +2,14 @@
 
 All notable changes to AI Memory Starter. Format: date, version, short list.
 
+## 1.1.2 — 2027-01-02
+
+- Template: `.gitignore` — keys, secrets, cache, logs and `users.json` stay out of git.
+- Template: `AGENTS.md` — new «Графика и ассеты» section: make art yourself, no third-party images without permission, bring it to 7/10.
+- Template: `RUNBOOK.md` — scenario 9: connect MCP tools for memory.
+- Linter: `--help` flag with the list of checks.
+- Docs: version, file map and MCP FAQ in both READMEs.
+
 ## 1.1.1 — 2026-12-31
 
 - Template: new `memory/libs.md` — registry of libraries, tools and agent skills.
